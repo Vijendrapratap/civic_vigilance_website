@@ -10,6 +10,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const navItems = [
   { label: "Amplify", href: "/#amplify" },
   { label: "News Validator", href: "/news-validator" },
+  { label: "Journal", href: "/blog" },
   { label: "How It Works", href: "/#theory-of-change" },
   { label: "Support", href: "/#support" },
 ];
@@ -67,7 +68,8 @@ export default function Navigation() {
         <nav className="hidden lg:flex items-center gap-7" aria-label="Primary navigation">
           {navItems.map((item) => {
             const isActive =
-              item.href === "/news-validator" && pathname === "/news-validator";
+              (item.href === "/news-validator" && pathname === "/news-validator") ||
+              (item.href === "/blog" && pathname.startsWith("/blog"));
             return (
               <Link
                 key={item.href}

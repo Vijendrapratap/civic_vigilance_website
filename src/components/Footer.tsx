@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { Github, Mail, Heart } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { GooglePlayBadge } from "./GooglePlayBadge";
 
 const platformLinks = [
   { name: "How It Works", href: "/#theory-of-change" },
   { name: "Social Tagging & Amplify", href: "/#amplify" },
+  { name: "Android App (Play Store)", href: "/#mobile-app" },
   { name: "News Validator", href: "/news-validator" },
+  { name: "Civic Journal (Blog)", href: "/blog" },
   { name: "Support & Donations", href: "/#support" },
-  { name: "Future Roadmap", href: "/#roadmap" },
 ];
 
 const communityLinks = [
@@ -36,7 +38,8 @@ export default function Footer() {
               civic amplification and bias-free trending news briefs, kept free through
               independent citizen support.
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <GooglePlayBadge compact darkSurface />
               <a
                 href="https://github.com/Vijendrapratap/Civic-Vigilance"
                 target="_blank"

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowRight, Check, X } from "lucide-react";
-import { EditorialReveal } from "./MotionPrimitives";
+import { EditorialReveal, AnimatedTrailLine } from "./MotionPrimitives";
 
 const ACTS = [
   {
@@ -82,11 +82,14 @@ export default function TheoryOfChangeSection() {
           </p>
         </EditorialReveal>
 
+        {/* Scroll-drawn dashed civic connector echoing the brand trail */}
+        <AnimatedTrailLine className="mb-8 hidden md:block" />
+
         {/* 4 Illustrated Story Acts */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
           {ACTS.map((act, idx) => (
             <EditorialReveal key={act.num} delay={idx * 0.08}>
-              <article className="group h-full flex flex-col rounded-sm border border-border bg-surface-elevated overflow-hidden hover:border-emerald-civic/60 transition-colors duration-300">
+              <article className="group h-full flex flex-col rounded-sm border border-border bg-surface-elevated overflow-hidden hover:border-emerald-civic/60 hover:-translate-y-1 transition-all duration-300">
                 <div className="relative aspect-square overflow-hidden bg-[#FAF9F5]">
                   <Image
                     src={act.img}

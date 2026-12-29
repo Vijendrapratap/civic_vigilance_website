@@ -33,6 +33,7 @@ interface TrendingStory {
   topic: string;
   heat: string;
   headline: string;
+  blogSlug: string;
   verdict: "Misleading Framing" | "Needs Context" | "Partially Confirmed";
   plainBrief: string;
   keyFacts: string[];
@@ -104,6 +105,7 @@ const TRENDING_STORIES: TrendingStory[] = [
     topic: "Civic Policy",
     heat: "48K+ discussions",
     headline: "Municipal Water Tariff Draft: What Actually Changes for Homes?",
+    blogSlug: "municipal-water-tariff-draft-explained",
     verdict: "Misleading Framing",
     plainBrief:
       "A municipal draft proposes raising water rates by 2.8× only for commercial bulk users consuming over 50 KL/day. Standard households using under 20 KL/month stay unchanged. The draft is open for 30 days of public feedback and does not take effect Monday.",
@@ -165,6 +167,7 @@ const TRENDING_STORIES: TrendingStory[] = [
     topic: "Urban Ecology",
     heat: "92K+ reel views",
     headline: "Ring Road Widening: 312-Tree Tender vs Viral 4,000-Tree Claim",
+    blogSlug: "ring-road-tree-felling-vs-viral-reel",
     verdict: "Needs Context",
     plainBrief:
       "Public tender records list 312 numbered roadside trees along a 4.2 km widening stretch — not 4,000. 118 are proposed for felling and 194 for transplantation. Mandatory forest-department objection hearings are still open before any felling begins.",
@@ -218,6 +221,7 @@ const TRENDING_STORIES: TrendingStory[] = [
     topic: "Education",
     heat: "31K+ shares",
     headline: "District School Meal Audit: What the Sample Actually Found",
+    blogSlug: "school-meal-audit-beyond-partisan-threads",
     verdict: "Partially Confirmed",
     plainBrief:
       "Inspectors audited 42 of 310 district schools. 27 passed every hygiene and nutrition check, 9 received hygiene or record-keeping memos, and 6 faced grain delivery delays. Re-inspections are scheduled within 21 days.",
@@ -567,6 +571,16 @@ export default function NewsValidatorExplorer() {
                         ))}
                       </ul>
                     </div>
+                  </div>
+
+                  <div className="pt-2">
+                    <Link
+                      href={`/blog/${story.blogSlug}`}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-civic hover:underline underline-offset-4"
+                    >
+                      Read the full Journal explainer
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
                   </div>
                 </div>
               )}

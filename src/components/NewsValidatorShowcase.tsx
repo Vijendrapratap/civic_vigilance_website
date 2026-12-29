@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Radio, CheckCircle2, AlertTriangle, Sparkles } from "lucide-react";
-import { EditorialReveal } from "./MotionPrimitives";
+import { ArrowRight, CheckCircle2, AlertTriangle, Sparkles } from "lucide-react";
+import { EditorialReveal, EngineTicker, LiveBeacon } from "./MotionPrimitives";
 
 const ENGINE_STEPS = [
   { num: "01", title: "Track top trending news", desc: "Monitors the stories everyone is already debating across feeds & headlines." },
@@ -18,8 +18,21 @@ export default function NewsValidatorShowcase() {
   return (
     <section
       id="news-validator"
-      className="relative py-24 md:py-32 bg-[#030B18] text-[#F4F6FA] border-b border-white/10 overflow-x-clip"
+      className="relative pb-24 md:pb-32 bg-[#030B18] text-[#F4F6FA] border-b border-white/10 overflow-x-clip"
     >
+      {/* Continuous live engine ticker */}
+      <EngineTicker
+        items={[
+          "01 Detect top trending news",
+          "02 Collect all sources",
+          "03 Validate source origin",
+          "04 Cross-check news claims",
+          "05 Expose market bias & opinion",
+          "06 Publish plain 30s brief",
+          "07 Archive to Civic Journal",
+        ]}
+      />
+
       {/* Subtle contour grid */}
       <div
         aria-hidden="true"
@@ -31,12 +44,12 @@ export default function NewsValidatorShowcase() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 md:pt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           {/* Left: Bold standalone positioning */}
           <EditorialReveal className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5A623]">
-              <Radio className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5A623]">
+              <LiveBeacon color="bg-[#F5A623]" />
               <span>Pillar 02 · Separate Flagship Engine · In Build</span>
             </div>
 
@@ -65,10 +78,10 @@ export default function NewsValidatorShowcase() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/#support"
+                href="/blog"
                 className="inline-flex items-center gap-2 h-12 px-5 rounded-sm border border-white/20 text-[#F4F6FA] text-sm font-medium hover:border-[#2AD38F] hover:text-[#2AD38F] transition-colors"
               >
-                Fund the AI Engine
+                Read the Journal
               </Link>
             </div>
           </EditorialReveal>

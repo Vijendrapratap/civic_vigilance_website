@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight, Megaphone, Newspaper, ShieldCheck, Radio, Heart, EyeOff } from "lucide-react";
+import { GooglePlayBadge } from "./GooglePlayBadge";
+import { ParallaxFrame } from "./MotionPrimitives";
 
 const PILLARS = [
   { icon: EyeOff, label: "Anonymous reporting in <60s" },
@@ -120,25 +122,29 @@ export default function HeroSection() {
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-ink-muted">
-              <Link
-                href="/#support"
-                className="inline-flex items-center gap-1.5 hover:text-emerald-civic transition-colors underline decoration-dashed underline-offset-4"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-civic" />
-                Help keep it free &amp; ad-free
-              </Link>
-              <Link
-                href="/#roadmap"
-                className="hover:text-emerald-civic transition-colors"
-              >
-                Future: Civic Profiles →
-              </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <GooglePlayBadge compact />
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
+                <Link
+                  href="/#support"
+                  className="inline-flex items-center gap-1.5 hover:text-emerald-civic transition-colors underline decoration-dashed underline-offset-4"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-civic" />
+                  Free &amp; ad-free
+                </Link>
+                <Link
+                  href="/blog"
+                  className="hover:text-emerald-civic transition-colors"
+                >
+                  Read Journal →
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* Right: Official brand street-scene illustration framed cleanly */}
+          {/* Right: Official brand street-scene illustration with subtle parallax */}
           <div className="lg:col-span-6 relative pt-2">
+            <ParallaxFrame offset={16}>
             <div className="relative rounded-sm border border-border bg-[#FAF9F5] p-2.5 sm:p-3 shadow-[0_22px_60px_-28px_rgba(7,28,51,0.38)]">
               <div className="flex items-center justify-between gap-2 pl-1 pr-14 pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#4A5B6E]">
                 <span className="truncate">Fig. 01 — Field Report</span>
@@ -195,6 +201,7 @@ export default function HeroSection() {
                 </div>
               </div>
             </div>
+            </ParallaxFrame>
           </div>
         </div>
 
