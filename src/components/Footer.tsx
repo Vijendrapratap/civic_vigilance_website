@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Mail, Heart } from "lucide-react";
+import { Github, Mail, Heart, MapPin } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { GooglePlayBadge } from "./GooglePlayBadge";
 
@@ -16,6 +16,7 @@ const platformLinks = [
 
 const communityLinks = [
   { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Terms of Service", href: "/terms-of-service" },
   {
     name: "GitHub Repository",
     href: "https://github.com/Vijendrapratap/Civic-Vigilance",
@@ -38,6 +39,21 @@ export default function Footer() {
               civic amplification and bias-free trending news briefs, kept free through
               independent citizen support.
             </p>
+            <div className="space-y-1 text-xs font-mono text-[#9DB0C6]">
+              <p className="inline-flex items-center gap-1.5 mr-4">
+                <Mail className="h-3.5 w-3.5 text-[#2AD38F]" />
+                <a
+                  href="mailto:contact@civicvigilance.com"
+                  className="hover:text-[#2AD38F] transition-colors"
+                >
+                  contact@civicvigilance.com
+                </a>
+              </p>
+              <p className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-[#F5A623]" />
+                Lucknow, UP, India
+              </p>
+            </div>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <GooglePlayBadge compact darkSurface />
               <a

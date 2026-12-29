@@ -93,9 +93,13 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="font-serif text-2xl font-bold text-ink mb-3">6. Contact</h2>
-            <div className="rounded-sm border border-border bg-surface p-5">
-              <p className="font-serif text-lg font-bold text-ink">Civic Vigilance Community</p>
-              <p className="mt-1">
+            <p className="mb-3">
+              For privacy questions, data removal requests, or reporting concerns, please
+              reach out to our team directly:
+            </p>
+            <div className="rounded-sm border border-border bg-surface p-5 space-y-1">
+              <p className="font-serif text-lg font-bold text-ink">Civic Vigilance</p>
+              <p>
                 Email:{" "}
                 <a
                   href="mailto:contact@civicvigilance.com"
@@ -104,6 +108,7 @@ export default function PrivacyPolicy() {
                   contact@civicvigilance.com
                 </a>
               </p>
+              <p>Office: Lucknow, Uttar Pradesh, India</p>
             </div>
           </section>
         </div>
