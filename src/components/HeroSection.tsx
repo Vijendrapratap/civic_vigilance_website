@@ -1,176 +1,216 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { AlertCircle, ArrowRight, ShieldCheck, MapPin, Users } from "lucide-react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { rafThrottle } from "@/lib/performance";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, Megaphone, Newspaper, ShieldCheck, Radio, Heart, EyeOff } from "lucide-react";
+
+const PILLARS = [
+  { icon: EyeOff, label: "Anonymous reporting in <60s" },
+  { icon: Megaphone, label: "Auto-tag authorities on X & social" },
+  { icon: Radio, label: "AI-validated trending news briefs" },
+  { icon: Heart, label: "Independent & community-funded" },
+];
 
 export default function HeroSection() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const throttledHandleMouseMoveRef = useRef<((e: MouseEvent) => void) | null>(null);
-
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    setMousePosition({ x: e.clientX, y: e.clientY });
-  }, []);
-
-  useEffect(() => {
-    // Create throttled version once
-    throttledHandleMouseMoveRef.current = rafThrottle(handleMouseMove);
-
-    const throttledHandler = throttledHandleMouseMoveRef.current;
-    window.addEventListener("mousemove", throttledHandler, { passive: true });
-
-    return () => {
-      if (throttledHandler) {
-        window.removeEventListener("mousemove", throttledHandler);
-      }
-    };
-  }, [handleMouseMove]);
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white dark:bg-gray-950">
-      {/* Sophisticated Background Pattern */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-blue-400 opacity-20 blur-[100px] dark:bg-blue-900"></div>
-        <div className="absolute right-0 bottom-0 -z-10 h-[400px] w-[400px] rounded-full bg-cyan-400 opacity-20 blur-[120px] dark:bg-cyan-900"></div>
-      </div>
+    <section className="relative pt-24 pb-12 md:pt-28 md:pb-20 bg-topo-paper overflow-x-clip border-b border-border">
+      {/* Subtle topographic contour lines */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 760"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.35] dark:opacity-[0.18]"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <path
+          d="M-60 560 C 220 470, 440 650, 760 490 S 1220 260, 1500 320"
+          fill="none"
+          stroke="var(--emerald-civic)"
+          strokeWidth="1.25"
+          strokeDasharray="6 8"
+        />
+        <path
+          d="M-100 180 C 280 280, 560 40, 880 180 S 1300 120, 1520 60"
+          fill="none"
+          stroke="var(--ink)"
+          strokeOpacity="0.18"
+          strokeWidth="1"
+        />
+      </svg>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-center lg:text-left space-y-8"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 dark:bg-blue-900/30 rounded-full border border-blue-100 dark:border-blue-800"
-            >
-              <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-              <p className="text-sm font-semibold text-blue-700 dark:text-blue-300 tracking-wide uppercase">
-                Empowering Communities
-              </p>
-            </motion.div>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Broadsheet dispatch strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-border font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-civic" />
+            Civic Amplification &amp; Neutral News
+          </span>
+          <span className="hidden md:inline">
+            Powered by citizens · Zero ads · Zero partisan sponsors
+          </span>
+          <span className="text-saffron-civic font-medium">The People&apos;s Voice</span>
+        </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 dark:text-white leading-[1.1]">
-              Civic
-              <span className="block gradient-text">Vigilance</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+          {/* Left: Bold SaaS positioning directly from founder's vision doc */}
+          <div className="lg:col-span-6">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-civic mb-4">
+              Where collective voice meets verified facts
+            </p>
+
+            <h1 className="font-serif text-[2.65rem] leading-[1.03] sm:text-6xl lg:text-[4.15rem] font-bold tracking-[-0.02em] text-ink">
+              We don&apos;t fix potholes.
+              <br />
+              <span className="italic font-medium text-emerald-civic">
+                We make them impossible to ignore.
+              </span>
             </h1>
 
-            <p className="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              The People&apos;s Voice. <span className="text-gray-400 dark:text-gray-500">|</span> <span className="text-blue-600 dark:text-blue-400">Accountability</span> starts with you.
+            <p className="mt-6 max-w-[50ch] text-base sm:text-lg leading-relaxed text-ink-muted">
+              Civic Vigilance turns ignored street problems into public, evidence-backed
+              social pressure that tags governing authorities directly — and cuts through
+              trending news bias with plain, source-validated briefs.
             </p>
 
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Join a network of engaged citizens transforming neighborhoods through transparency and action. Report issues, track resolutions, and build a safer tomorrow—together.
-            </p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
-            >
-              <Button
-                onClick={() => scrollToSection("report-demo")}
-                size="lg"
-                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-6 text-lg rounded-xl shadow-lg hover:shadow-blue-500/25 transform hover:-translate-y-1 transition-all duration-300"
+            {/* Dual-product SaaS entry cards */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl">
+              <Link
+                href="/#amplify"
+                className="group flex flex-col justify-between p-5 rounded-sm bg-surface-elevated border border-border hover:border-emerald-civic transition-colors duration-200"
               >
-                Start Reporting
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button
-                onClick={() => scrollToSection("about")}
-                size="lg"
-                variant="outline"
-                className="border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 font-semibold px-8 py-6 text-lg rounded-xl"
-              >
-                How It Works
-              </Button>
-            </motion.div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                    Pillar 01
+                  </span>
+                  <Megaphone className="h-4 w-4 text-emerald-civic" />
+                </div>
+                <div>
+                  <div className="font-serif text-xl font-bold text-ink group-hover:text-emerald-civic transition-colors">
+                    Amplify a street issue
+                  </div>
+                  <p className="mt-1 text-sm text-ink-muted leading-snug">
+                    Snap with GPS, stay anonymous, and auto-tag authorities on social media.
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink group-hover:text-emerald-civic">
+                  Try tag builder <ArrowDownRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
 
-            {/* Trust Indicators */}
-            <div className="pt-8 flex items-center justify-center lg:justify-start gap-8 text-sm font-medium text-gray-500 dark:text-gray-400">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-green-500" />
-                <span>Verified Reports</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-blue-500" />
-                <span>Active Community</span>
-              </div>
+              <Link
+                href="/news-validator"
+                className="group flex flex-col justify-between p-5 rounded-sm bg-ink text-background dark:bg-surface-elevated dark:text-foreground border border-ink dark:border-emerald-civic/45 hover:border-saffron-civic transition-colors duration-200"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-saffron-civic">
+                    Pillar 02 · New Page
+                  </span>
+                  <Newspaper className="h-4 w-4 text-saffron-civic" />
+                </div>
+                <div>
+                  <div className="font-serif text-xl font-bold">
+                    Trending News Validator
+                  </div>
+                  <p className="mt-1 text-sm opacity-80 leading-snug">
+                    Top trending stories checked across sources — zero opinion, plain facts.
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-saffron-civic">
+                  Open News Desk <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
             </div>
-          </motion.div>
 
-          {/* Right Content - Modern Dashboard/Map Visualization */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative"
-          >
-            <div className="relative z-10 w-full max-w-lg mx-auto">
-              {/* Main Image Container */}
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-ink-muted">
+              <Link
+                href="/#support"
+                className="inline-flex items-center gap-1.5 hover:text-emerald-civic transition-colors underline decoration-dashed underline-offset-4"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-civic" />
+                Help keep it free &amp; ad-free
+              </Link>
+              <Link
+                href="/#roadmap"
+                className="hover:text-emerald-civic transition-colors"
+              >
+                Future: Civic Profiles →
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Official brand street-scene illustration framed cleanly */}
+          <div className="lg:col-span-6 relative pt-2">
+            <div className="relative rounded-sm border border-border bg-[#FAF9F5] p-2.5 sm:p-3 shadow-[0_22px_60px_-28px_rgba(7,28,51,0.38)]">
+              <div className="flex items-center justify-between gap-2 pl-1 pr-14 pb-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#4A5B6E]">
+                <span className="truncate">Fig. 01 — Field Report</span>
+                <span className="text-[#0B8E6E] shrink-0">● Hamara Shahar</span>
+              </div>
+
+              <div className="relative overflow-hidden rounded-[2px] aspect-[1254/722] bg-[#FAF9F5]">
                 <Image
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/2dde8b25-27cc-4a13-a1fa-db0708eb2ddc/generated_images/abstract-geometric-illustration-of-diver-0ca9fadb-20251031005937.jpg"
-                  alt="Civic Engagement Dashboard"
-                  width={600}
-                  height={600}
-                  className="w-full h-auto object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+                  src="/brand/civic-street-scene.webp"
+                  alt="Citizens photographing a street pothole while a Civic Vigilance pin marks the spot and a dashed arc confirms verification"
+                  fill
                   priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-bottom"
                 />
-
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-
-                {/* Floating UI Elements */}
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute bottom-8 left-8 right-8 glass-effect rounded-xl p-4 border-l-4 border-blue-500"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-white font-semibold text-sm">Latest Activity</span>
-                    <span className="text-blue-200 text-xs">Just now</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-300">
-                      <MapPin size={16} />
-                    </div>
-                    <div>
-                      <div className="text-white text-sm font-medium">Pothole Reported</div>
-                      <div className="text-blue-200 text-xs">Main St. & 4th Ave</div>
-                    </div>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute top-8 right-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-3 flex items-center gap-3 max-w-[180px]"
-                >
-                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-xs font-semibold text-gray-700 dark:text-gray-200">System Operational</span>
-                </motion.div>
               </div>
 
-              {/* Decorative Elements */}
-              <div className="absolute -top-10 -right-10 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl dark:bg-blue-500/20" />
-              <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl dark:bg-cyan-500/20" />
+              <div className="mt-2.5 pt-2 border-t border-[#071C33]/12 flex items-center justify-between gap-2 text-[11px] font-mono text-[#4A5B6E]">
+                <span>&ldquo;Hamara Shahar, Hamari Zimmedari&rdquo;</span>
+                <span className="shrink-0 text-[#071C33] font-medium">
+                  Snap → Tag → Amplify
+                </span>
+              </div>
             </div>
-          </motion.div>
+
+            {/* Clean static seal */}
+            <div className="hidden sm:flex absolute -top-5 -right-4 h-16 w-16 rounded-full bg-[#FAF9F5] border border-border shadow-md items-center justify-center p-2">
+              <Image
+                src="/brand/civic-icon-color.png"
+                alt="Civic Vigilance emblem"
+                width={48}
+                height={48}
+                className="h-full w-full object-contain"
+              />
+            </div>
+
+            {/* Clean companion editorial callout sitting cleanly below the frame */}
+            <div className="mt-3 flex items-center gap-3 bg-surface-elevated border border-border rounded-sm p-2.5 pr-4 shadow-[0_14px_30px_-22px_rgba(7,28,51,0.3)]">
+              <div className="relative h-11 w-11 rounded-[2px] overflow-hidden shrink-0">
+                <Image
+                  src="/story/panel_megaphone.webp"
+                  alt="Public social tagging illustration"
+                  fill
+                  sizes="44px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="leading-tight">
+                <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-emerald-civic">
+                  Why Social Media?
+                </div>
+                <div className="text-xs font-semibold text-ink">
+                  Authorities respond where everyone watches
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Capability strip */}
+        <div className="mt-14 pt-6 border-t border-border grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.label} className="flex items-center gap-2.5 text-sm text-ink">
+                <span className="h-8 w-8 rounded-sm bg-emerald-civic/12 text-emerald-civic flex items-center justify-center shrink-0">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="font-medium leading-snug">{item.label}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,64 +1,97 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
-import Script from "next/script";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#030B18" },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "Civic Vigilance - The People's Voice",
-  description: "Empowering citizens to report and resolve societal issues through transparency, community engagement, and real-time tracking. Join thousands of active citizens making a difference in their communities.",
+  metadataBase: new URL("https://civicvigilance.com"),
+  title: "Civic Vigilance — The People's Voice",
+  description:
+    "A community-built civic platform to report street issues with proof and validate viral news into neutral, multi-source briefs. See it. Verify it. Amplify change.",
   keywords: [
-    "civic engagement",
-    "community",
-    "issue reporting",
-    "social awareness",
-    "civic duty",
-    "citizen participation",
-    "civic responsibility",
-    "community impact",
-    "local issues",
     "civic vigilance",
+    "community reporting",
+    "news validator",
+    "neutral news summary",
+    "fact checking",
+    "civic engagement",
+    "local issues",
+    "India civic tech",
   ],
-  authors: [{ name: "Civic Vigilance Team" }],
-  creator: "Civic Vigilance",
-  publisher: "Civic Vigilance",
+  authors: [{ name: "Civic Vigilance Community" }],
+  icons: {
+    icon: "/brand/favicon.png",
+    apple: "/brand/favicon.png",
+  },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://civicvigilance.com",
+    locale: "en_IN",
     siteName: "Civic Vigilance",
-    title: "Civic Vigilance - The People's Voice",
-    description: "Empowering citizens to report and resolve societal issues through transparency and community engagement. Be the change your community deserves.",
+    title: "Civic Vigilance — The People's Voice",
+    description:
+      "See it. Verify it. Amplify change. Report neighbourhood issues and read neutral, source-backed briefs behind viral news.",
     images: [
       {
-        url: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Purple-and-Blue-Illustrated-Let-s-Play-A-Game-Men-Linkedin-Profile-Picture-3-1761871471696.png",
-        width: 1200,
-        height: 630,
-        alt: "Civic Vigilance - Empowering Communities",
+        url: "/brand/og-image.png",
+        width: 1254,
+        height: 1254,
+        alt: "Civic Vigilance — The People's Voice",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Civic Vigilance - The People's Voice",
-    description: "Empowering citizens to report and resolve societal issues. Join the movement for better communities.",
-    images: ["https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Purple-and-Blue-Illustrated-Let-s-Play-A-Game-Men-Linkedin-Profile-Picture-3-1761871471696.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  verification: {
-    google: "google-site-verification-code",
+    title: "Civic Vigilance — The People's Voice",
+    description:
+      "Report street issues and validate viral news into calm, neutral briefs.",
+    images: ["/brand/og-image.png"],
   },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('cv-theme');
+    if (stored === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (stored === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -66,26 +99,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${playfair.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="theme-color" content="#667eea" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="antialiased">
+      <body className="min-h-screen bg-background text-foreground">
         <ErrorReporter />
-        <Script
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts//route-messenger.js"
-          strategy="afterInteractive"
-          data-target-origin="*"
-          data-message-type="ROUTE_CHANGE"
-          data-include-search-params="true"
-          data-only-in-iframe="true"
-          data-debug="true"
-          data-custom-data='{"appName": "YourApp", "version": "1.0.0", "greeting": "hi"}'
-        />
         {children}
-        <VisualEditsMessenger />
       </body>
     </html>
   );
